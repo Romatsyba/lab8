@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<h1>Товари</h1>
+<p><a class="btn" href="{{ url_for('admin_product_new') }}">+ Додати товар</a></p>
+<div class="table-wrap"><table>
+  <tr><th>ID</th><th>Назва</th><th>Категорія</th><th>Ціна</th><th>Склад</th><th></th></tr>
+  {% for p in products %}
+  <tr>
+    <td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.category or '—' }}</td>
+    <td>{{ '%.2f'|format(p.price) }}</td><td>{{ p.stock }}</td>
+    <td class="row">
+      <a class="btn small sec" href="{{ url_for('admin_product_edit', pid=p.id) }}">Змінити</a>
+      <form class="inline" method="post" action="{{ url_for('admin_product_delete', pid=p.id) }}"
+            onsubmit="return confirm('Видалити товар?')"><button class="small danger">Видалити</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

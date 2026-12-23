@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<h1>Замовлення</h1>
+<div class="subnav">
+  <a href="{{ url_for('admin_orders') }}" class="{{ 'active' if not current }}">Усі</a>
+  {% for key, label in STATUSES.items() %}
+    <a href="{{ url_for('admin_orders', status=key) }}" class="{{ 'active' if current == key }}">{{ label }}</a>
+  {% endfor %}
+</div>
+<div class="table-wrap"><table>
+  <tr><th>№</th><th>Клієнт</th><th>Дата</th><th>Сума</th><th>Статус</th><th></th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>{{ o.id }}</td><td>{{ o.customer_name }}</td><td>{{ o.created_at }}</td>
+    <td>{{ '%.2f'|format(o.total) }}</td>
+    <td><span class="tag {{ o.status }}">{{ STATUSES[o.status] }}</span></td>
+    <td><a href="{{ url_for('admin_order', order_id=o.id) }}">Відкрити</a></td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="muted">Замовлень немає.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

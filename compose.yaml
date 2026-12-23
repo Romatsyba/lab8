@@ -1,0 +1,22 @@
+services:
+  web:
+    build: .
+    container_name: coffee-shop
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-this-secret-key}
+      API_KEY: ${API_KEY:-dev-api-key}
+      SHOP_DB: /data/shop.db
+    volumes:
+      - shop_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  shop_data:

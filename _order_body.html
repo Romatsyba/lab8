@@ -1,0 +1,12 @@
+<h1>Замовлення №{{ order.id }}
+  <span class="tag {{ order.status }}">{{ STATUSES[order.status] }}</span></h1>
+<p class="muted">{{ order.created_at }} · {{ order.customer_name }} · {{ order.phone or '—' }} · {{ order.address or '—' }}</p>
+<div class="table-wrap"><table>
+  <tr><th>Товар</th><th>Ціна</th><th>К-сть</th><th>Сума</th></tr>
+  {% for i in items %}
+  <tr><td>{{ i.name }}</td><td>{{ '%.2f'|format(i.price) }}</td><td>{{ i.quantity }}</td>
+      <td>{{ '%.2f'|format(i.price * i.quantity) }}</td></tr>
+  {% endfor %}
+</table></div>
+{% if order.promo_code %}<p>Промокод {{ order.promo_code }}: −{{ '%.2f'|format(order.discount) }} грн</p>{% endif %}
+<p class="price">Разом: {{ '%.2f'|format(order.total) }} грн</p>

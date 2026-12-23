@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Контакти - Кав'ярня{% endblock %}
+{% block content %}
+<h1>Контакти</h1>
+<div class="card formbox">
+  <p>📍 м. Київ, вул. Прикладна, 1</p>
+  <p>📞 +380 00 000 00 00</p>
+  <p>✉️ hello@coffee-shop.example</p>
+  <p>🕘 Щодня з 8:00 до 22:00</p>
+  <p><a class="btn" href="{{ url_for('feedback') }}">Написати відгук</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Адмін-панель{% endblock %}
+{% block content %}
+<nav class="subnav">
+  {% set links = [('admin_index','Огляд'),('admin_orders','Замовлення'),('admin_products','Товари'),
+                  ('admin_categories','Категорії'),('admin_customers','Клієнти'),
+                  ('admin_promo','Промокоди'),('admin_feedback','Відгуки')] %}
+  {% for ep, label in links %}
+    <a href="{{ url_for(ep) }}" class="{{ 'active' if request.endpoint == ep }}">{{ label }}</a>
+  {% endfor %}
+</nav>
+{% block admin %}{% endblock %}
+{% endblock %}

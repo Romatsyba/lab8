@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Відгуки</h1>
+<div class="card formbox">
+  <form method="post">
+    <label>Ім'я</label><input name="name" required>
+    <label>Email (необов'язково)</label><input type="email" name="email">
+    <label>Оцінка</label>
+    <select name="rating">
+      {% for n in [5,4,3,2,1] %}<option value="{{ n }}">{{ '★' * n }}</option>{% endfor %}
+    </select>
+    <label>Відгук</label><textarea name="message" rows="4" required></textarea>
+    <p><button>Надіслати</button></p>
+  </form>
+</div>
+<h2>Що кажуть клієнти</h2>
+{% for f in items %}
+<div class="card" style="margin-bottom:10px">
+  <strong>{{ f.name }}</strong> <span style="color:#e6a100">{{ '★' * f.rating }}</span>
+  <span class="muted">{{ f.created_at }}</span>
+  <p style="margin:6px 0 0">{{ f.message }}</p>
+</div>
+{% else %}<p class="muted">Відгуків ще немає.</p>{% endfor %}
+{% endblock %}

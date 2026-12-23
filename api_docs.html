@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Документація API - Кав'ярня</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    // Swagger UI сам читає специфікацію OpenAPI з нашого сервера.
+    // Випадаючий список угорі дозволяє перемикатись між v1 і v2.
+    window.ui = SwaggerUIBundle({
+      urls: [
+        {url: "{{ url_for('openapi_spec', version=1) }}", name: "API v1"},
+        {url: "{{ url_for('openapi_spec', version=2) }}", name: "API v2"}
+      ],
+      dom_id: "#swagger-ui",
+      persistAuthorization: true,
+      tryItOutEnabled: true
+    });
+  </script>
+</body>
+</html>

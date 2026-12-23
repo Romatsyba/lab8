@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Головна - Кав'ярня{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Кава, яка починає ранок</h1>
+  <p>Свіжообсмажена кава, чай і десерти з доставкою по місту.</p>
+  <a class="btn" href="{{ url_for('catalog') }}">Перейти до каталогу</a>
+</section>
+
+<h2>Популярне</h2>
+<div class="grid">
+  {% for p in featured %}
+  <div class="card">
+    <span class="tag">{{ p.category or 'Без категорії' }}</span>
+    <h3>{{ p.name }}</h3>
+    <p class="muted">{{ p.description }}</p>
+    <p class="price">{{ '%.2f'|format(p.price) }} грн</p>
+    <form method="post" action="{{ url_for('cart_add', product_id=p.id) }}"><button>В кошик</button></form>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="grid" style="margin-top:28px">
+  <div class="card"><h3>🚚 Швидка доставка</h3><p class="muted">Привеземо замовлення за 60 хвилин.</p></div>
+  <div class="card"><h3>🎟️ Промокоди</h3><p class="muted">Знижка 10% на перше замовлення: WELCOME10.</p></div>
+  <div class="card"><h3>💬 Відгуки</h3><p class="muted">Залиште відгук - нам важлива ваша думка.</p></div>
+</div>
+{% endblock %}

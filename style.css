@@ -1,0 +1,65 @@
+:root { --bg:#faf6f1; --card:#fff; --ink:#2b2118; --muted:#7a6a5a; --brand:#7b4a2a; --brand-d:#5c3519; --line:#e8dfd5; --ok:#2e7d32; --err:#c62828; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+a { color:var(--brand); }
+header.top { background:var(--brand); color:#fff; }
+header.top .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; padding:12px 20px; }
+header.top a, header.top button.link { color:#fff; text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; padding:0; }
+header.top a:hover, header.top button.link:hover { text-decoration:underline; }
+header.top .logo { font-weight:700; font-size:1.2rem; margin-right:auto; }
+.wrap { max-width:1000px; margin:0 auto; }
+main { max-width:1000px; margin:0 auto; padding:20px; }
+h1 { margin-top:0; }
+.flash { padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+.flash.ok { background:#e8f5e9; color:var(--ok); }
+.flash.error { background:#ffebee; color:var(--err); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.card h3 { margin:0 0 4px; }
+.muted { color:var(--muted); font-size:.9rem; }
+.price { font-weight:700; font-size:1.1rem; }
+.tag { display:inline-block; background:#f1e6da; color:var(--brand-d); border-radius:99px; padding:1px 10px; font-size:.8rem; }
+.tag.new{background:#e3f2fd;color:#1565c0} .tag.processing{background:#fff8e1;color:#b26a00}
+.tag.shipped{background:#ede7f6;color:#4527a0} .tag.completed{background:#e8f5e9;color:var(--ok)} .tag.cancelled{background:#ffebee;color:var(--err)}
+.btn, button { background:var(--brand); color:#fff; border:0; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; text-decoration:none; display:inline-block; }
+.btn:hover, button:hover { background:var(--brand-d); }
+.btn.sec { background:#eadfd3; color:var(--ink); }
+.btn.danger, button.danger { background:var(--err); }
+.btn.small, button.small { padding:3px 10px; font-size:.85rem; }
+form.inline { display:inline; }
+label { display:block; margin:10px 0 4px; font-weight:600; }
+input, select, textarea { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+.filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.filters input { flex:2 1 200px; } .filters select { flex:1 1 140px; width:auto; }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:middle; }
+th { background:#f4ece3; font-size:.85rem; }
+.table-wrap { overflow-x:auto; }
+.formbox { max-width:520px; }
+.subnav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+.subnav a { padding:5px 12px; border-radius:99px; background:#eadfd3; text-decoration:none; color:var(--ink); }
+.subnav a.active { background:var(--brand); color:#fff; }
+.stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+.stats .num { font-size:1.8rem; font-weight:700; color:var(--brand); }
+.right { text-align:right; } .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+
+/* ---- Лаба 3: головне меню, герой-блок, адаптивність ---- */
+.menu { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; }
+.menu a.active { text-decoration:underline; font-weight:700; }
+.burger { display:none; background:none; border:1px solid #fff; color:#fff; font-size:1.3rem; padding:2px 10px; }
+.hero { background:linear-gradient(135deg,#7b4a2a,#b07a4a); color:#fff; border-radius:16px; padding:40px 24px; margin-bottom:24px; }
+.hero h1 { margin:0 0 8px; font-size:2rem; }
+.hero .btn { background:#fff; color:var(--brand-d); }
+.foot { text-align:center; color:var(--muted); padding:24px 12px; font-size:.85rem; }
+header.top .wrap { justify-content:space-between; }
+header.top .logo { margin-right:0; }
+
+/* Вузькі екрани (телефон): меню ховається за кнопкою-бургером */
+@media (max-width: 760px) {
+  .burger { display:block; }
+  .menu { display:none; width:100%; flex-direction:column; align-items:flex-start; padding:8px 0; }
+  .menu.open { display:flex; }
+  .hero { padding:28px 16px; }
+  .hero h1 { font-size:1.5rem; }
+  main { padding:14px; }
+}

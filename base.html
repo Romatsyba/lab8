@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Кав'ярня{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{ url_for('home') }}">☕ Кав'ярня</a>
+    <!-- Кнопка "бургер" видна лише на вузьких екранах (див. @media в style.css) -->
+    <button class="burger" type="button" aria-label="Меню"
+            onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <nav id="menu" class="menu">
+      {% set links = [('home','Головна'),('about','Про нас'),('catalog','Каталог'),
+                      ('delivery','Доставка'),('contacts','Контакти'),('feedback','Відгуки'),('api_demo','API-демо')] %}
+      {% for ep, label in links %}
+        <a href="{{ url_for(ep) }}" class="{{ 'active' if request.endpoint == ep }}">{{ label }}</a>
+      {% endfor %}
+      <a href="{{ url_for('cart') }}">Кошик ({{ cart_count }})</a>
+      {% if g.user %}
+        <a href="{{ url_for('my_orders') }}">Мої замовлення</a>
+        {% if g.user.role == 'admin' %}<a href="{{ url_for('admin_index') }}">Адмін-панель</a>{% endif %}
+        <form class="inline" method="post" action="{{ url_for('logout') }}">
+          <button class="link">Вийти ({{ g.user.email }})</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Вхід</a>
+        <a href="{{ url_for('register') }}">Реєстрація</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, text in messages %}<div class="flash {{ category }}">{{ text }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">© Кав'ярня · навчальний проєкт (Flask + SQLite)</footer>
+</body>
+</html>

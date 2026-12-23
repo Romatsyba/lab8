@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<h1>Адмін-панель</h1>
+<div class="stats">
+  <div class="card"><div class="num">{{ stats.orders }}</div>замовлень</div>
+  <div class="card"><div class="num">{{ '%.0f'|format(stats.revenue) }}</div>грн виручка</div>
+  <div class="card"><div class="num">{{ stats.products }}</div>товарів</div>
+  <div class="card"><div class="num">{{ stats.customers }}</div>клієнтів</div>
+  <div class="card"><div class="num">{{ stats.feedback }}</div>відгуків</div>
+</div>
+{% endblock %}

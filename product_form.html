@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<h1>{{ 'Редагування товару' if product else 'Новий товар' }}</h1>
+<form class="formbox card" method="post">
+  <label>Назва</label><input name="name" value="{{ product.name if product }}" required>
+  <label>Опис</label><textarea name="description" rows="3">{{ product.description if product and product.description }}</textarea>
+  <label>Ціна, грн</label><input name="price" type="number" step="0.01" min="0" value="{{ product.price if product }}" required>
+  <label>Кількість на складі</label><input name="stock" type="number" min="0" value="{{ product.stock if product else 0 }}" required>
+  <label>Категорія</label>
+  <select name="category_id">
+    <option value="">— без категорії —</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}" {{ 'selected' if product and product.category_id == c.id }}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <p><button>Зберегти</button> <a href="{{ url_for('admin_products') }}">Скасувати</a></p>
+</form>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<h1>Промокоди</h1>
+<form class="row" method="post" style="max-width:480px;margin-bottom:16px">
+  <input name="code" placeholder="Код, напр. SUMMER20" required style="flex:2">
+  <input name="percent" type="number" min="1" max="100" placeholder="%" required style="flex:1">
+  <button>Додати</button>
+</form>
+<div class="table-wrap"><table>
+  <tr><th>Код</th><th>Знижка</th><th>Статус</th><th></th></tr>
+  {% for c in codes %}
+  <tr>
+    <td><strong>{{ c.code }}</strong></td><td>{{ c.discount_percent }}%</td>
+    <td>{{ 'активний' if c.is_active else 'вимкнений' }}</td>
+    <td class="row">
+      <form class="inline" method="post" action="{{ url_for('admin_promo_toggle', pid=c.id) }}"><button class="small sec" style="color:#2b2118">{{ 'Вимкнути' if c.is_active else 'Увімкнути' }}</button></form>
+      <form class="inline" method="post" action="{{ url_for('admin_promo_delete', pid=c.id) }}"
+            onsubmit="return confirm('Видалити промокод?')"><button class="small danger">Видалити</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

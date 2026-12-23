@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Каталог</h1>
+
+<!-- Пошук, фільтр за категорією та сортування (GET-параметри в URL) -->
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Пошук за назвою або описом...">
+  <select name="category">
+    <option value="">Усі категорії</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}" {{ 'selected' if c.id == category_id }}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="sort">
+    <option value="name" {{ 'selected' if sort == 'name' }}>За назвою</option>
+    <option value="price_asc" {{ 'selected' if sort == 'price_asc' }}>Спочатку дешевші</option>
+    <option value="price_desc" {{ 'selected' if sort == 'price_desc' }}>Спочатку дорожчі</option>
+  </select>
+  <button>Знайти</button>
+</form>
+
+{% if not products %}<p class="muted">Нічого не знайдено.</p>{% endif %}
+<div class="grid">
+  {% for p in products %}
+  <div class="card">
+    <span class="tag">{{ p.category or 'Без категорії' }}</span>
+    <h3>{{ p.name }}</h3>
+    <p class="muted">{{ p.description }}</p>
+    <p class="price">{{ '%.2f'|format(p.price) }} грн</p>
+    {% if p.stock > 0 %}
+      <form method="post" action="{{ url_for('cart_add', product_id=p.id) }}">
+        <button>В кошик</button> <span class="muted">залишилось: {{ p.stock }}</span>
+      </form>
+    {% else %}<p class="muted">Немає в наявності</p>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<h1>Клієнти</h1>
+<p><a class="btn" href="{{ url_for('admin_customer_new') }}">+ Додати клієнта</a></p>
+<div class="table-wrap"><table>
+  <tr><th>ID</th><th>Ім'я</th><th>Email</th><th>Телефон</th><th>Замовлень</th><th></th></tr>
+  {% for c in customers %}
+  <tr>
+    <td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.email or '—' }}</td><td>{{ c.phone or '—' }}</td><td>{{ c.orders_cnt }}</td>
+    <td class="row">
+      <a class="btn small sec" href="{{ url_for('admin_customer_edit', cid=c.id) }}">Змінити</a>
+      <form class="inline" method="post" action="{{ url_for('admin_customer_delete', cid=c.id) }}"
+            onsubmit="return confirm('Видалити клієнта?')"><button class="small danger">Видалити</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

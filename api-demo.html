@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Демонстрація API — Кав'ярня{% endblock %}
+{% block content %}
+<h1>Демонстрація роботи API</h1>
+<p class="muted">Лабораторна 6: ця сторінка отримує та додає відгуки через REST API
+  (<code>GET</code> і <code>POST</code> на <code>/api/v1/feedback</code>) за допомогою JavaScript <code>fetch</code>,
+  без перезавантаження сторінки.</p>
+
+<!-- Повідомлення про успіх / помилку -->
+<div id="message"></div>
+<!-- Індикатор завантаження -->
+<div id="loading">⏳ Завантаження...</div>
+
+<h2>Додати відгук</h2>
+<form id="addForm" class="demo-form">
+  <label>Ім'я <input id="name" maxlength="100" placeholder="Ваше ім'я"></label>
+  <label>Email (необов'язково) <input id="email" type="text" placeholder="you@example.com"></label>
+  <label>Оцінка
+    <select id="rating">
+      <option value="5">5 - відмінно</option>
+      <option value="4">4</option>
+      <option value="3">3</option>
+      <option value="2">2</option>
+      <option value="1">1</option>
+    </select>
+  </label>
+  <label>Відгук <textarea id="text" rows="3" maxlength="1000" placeholder="Що вам сподобалось?"></textarea></label>
+  <button type="submit">Додати</button>
+</form>
+
+<h2>Усі відгуки</h2>
+<div id="dataList"></div>
+
+<style>
+  #loading, #message { display: none; padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+  #loading.show, #message.show { display: block; }
+  #loading { background: #eef2ff; color: #3730a3; }
+  #message.success { background: #dcfce7; color: #166534; }
+  #message.error { background: #fee2e2; color: #991b1b; }
+  .demo-form { display: grid; gap: 10px; max-width: 520px; }
+  .demo-form label { display: grid; gap: 4px; font-weight: 600; }
+  .demo-form input, .demo-form select, .demo-form textarea { padding: 8px; font: inherit; border: 1px solid #ccc; border-radius: 6px; }
+  #dataList .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; margin: 10px 0; background: #fff; }
+  #dataList .item p { margin: 6px 0; }
+  #dataList .item small { color: #6b7280; }
+  .empty-state { text-align: center; color: #6b7280; padding: 24px; }
+</style>
+
+<script src="{{ url_for('static', filename='js/api-demo.js') }}"></script>
+{% endblock %}

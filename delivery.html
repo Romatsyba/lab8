@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Доставка - Кав'ярня{% endblock %}
+{% block content %}
+<h1>Доставка та оплата</h1>
+<div class="grid">
+  <div class="card"><h3>🚚 Доставка</h3><p class="muted">Кур'єром по місту, 60-90 хвилин. Безкоштовно від 500 грн.</p></div>
+  <div class="card"><h3>💳 Оплата</h3><p class="muted">Готівкою або карткою кур'єру при отриманні.</p></div>
+  <div class="card"><h3>↩️ Повернення</h3><p class="muted">Якщо щось не так - повернемо кошти протягом 24 годин.</p></div>
+</div>
+<p><a class="btn" href="{{ url_for('catalog') }}">До каталогу</a></p>
+{% endblock %}

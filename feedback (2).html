@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<h1>Відгуки</h1>
+<div class="table-wrap"><table>
+  <tr><th>ID</th><th>Автор</th><th>Оцінка</th><th>Відгук</th><th>Дата</th><th></th></tr>
+  {% for f in items %}
+  <tr>
+    <td>{{ f.id }}</td><td>{{ f.name }}<br><span class="muted">{{ f.email }}</span></td>
+    <td>{{ '★' * f.rating }}</td><td>{{ f.message }}</td><td>{{ f.created_at }}</td>
+    <td><form method="post" action="{{ url_for('admin_feedback_delete', fid=f.id) }}"
+              onsubmit="return confirm('Видалити відгук?')"><button class="small danger">Видалити</button></form></td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="muted">Відгуків немає.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

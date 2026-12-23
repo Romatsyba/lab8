@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Реєстрація</h1>
+<form class="formbox card" method="post">
+  <label>Ім'я</label><input name="name" required>
+  <label>Email</label><input type="email" name="email" required>
+  <label>Пароль (від 6 символів)</label><input type="password" name="password" minlength="6" required>
+  <p><button>Зареєструватись</button></p>
+</form>
+{% endblock %}

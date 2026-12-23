@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Оформлення замовлення</h1>
+<div class="card" style="margin-bottom:16px">
+  {% for l in lines %}<div>{{ l.product.name }} × {{ l.qty }} — {{ '%.2f'|format(l.total) }} грн</div>{% endfor %}
+  {% if discount %}<div class="muted">Знижка: −{{ '%.2f'|format(discount) }} грн</div>{% endif %}
+  <p class="price">До сплати: {{ '%.2f'|format(total) }} грн</p>
+</div>
+<form class="formbox card" method="post">
+  <label>Телефон</label><input name="phone" value="{{ customer.phone or '' }}" required>
+  <label>Адреса доставки</label><textarea name="address" rows="3" required>{{ customer.address or '' }}</textarea>
+  <p><button>Підтвердити замовлення</button></p>
+</form>
+{% endblock %}

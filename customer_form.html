@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<h1>{{ 'Редагування клієнта' if customer else 'Новий клієнт' }}</h1>
+<form class="formbox card" method="post">
+  <label>Ім'я</label><input name="name" value="{{ customer.name if customer }}" required>
+  <label>Email</label><input type="email" name="email" value="{{ customer.email or '' if customer }}">
+  <label>Телефон</label><input name="phone" value="{{ customer.phone or '' if customer }}">
+  <label>Адреса</label><textarea name="address" rows="3">{{ customer.address or '' if customer }}</textarea>
+  <p><button>Зберегти</button> <a href="{{ url_for('admin_customers') }}">Скасувати</a></p>
+</form>
+{% if customer and orders %}
+<h2>Замовлення клієнта</h2>
+<div class="table-wrap"><table>
+  {% for o in orders %}
+  <tr><td>№{{ o.id }}</td><td>{{ o.created_at }}</td><td>{{ STATUSES[o.status] }}</td>
+      <td>{{ '%.2f'|format(o.total) }} грн</td>
+      <td><a href="{{ url_for('admin_order', order_id=o.id) }}">Відкрити</a></td></tr>
+  {% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

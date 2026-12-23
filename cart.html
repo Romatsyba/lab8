@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Кошик</h1>
+{% if not lines %}
+  <p class="muted">Кошик порожній.</p><a class="btn" href="{{ url_for('catalog') }}">До каталогу</a>
+{% else %}
+<div class="table-wrap"><table>
+  <tr><th>Товар</th><th>Ціна</th><th>К-сть</th><th>Сума</th><th></th></tr>
+  {% for l in lines %}
+  <tr>
+    <td>{{ l.product.name }}</td><td>{{ '%.2f'|format(l.product.price) }}</td>
+    <td>{{ l.qty }}</td><td>{{ '%.2f'|format(l.total) }}</td>
+    <td><form method="post" action="{{ url_for('cart_remove', product_id=l.product.id) }}"><button class="small danger">×</button></form></td>
+  </tr>
+  {% endfor %}
+</table></div>
+
+<p>Проміжна сума: {{ '%.2f'|format(subtotal) }} грн</p>
+{% if promo %}<p>Промокод <strong>{{ promo.code }}</strong> (−{{ promo.discount_percent }}%): −{{ '%.2f'|format(discount) }} грн</p>{% endif %}
+<p class="price">Разом: {{ '%.2f'|format(total) }} грн</p>
+
+<form class="row" method="post" action="{{ url_for('cart_promo') }}" style="max-width:380px">
+  <input name="code" placeholder="Промокод (спробуйте WELCOME10)" style="flex:1">
+  <button class="sec">Застосувати</button>
+</form>
+<p><a class="btn" href="{{ url_for('checkout') }}">Оформити замовлення</a></p>
+{% endif %}
+{% endblock %}
